@@ -129,7 +129,7 @@ def get_cookie_secret():
     except:
         cookie_secret = ''.join(random.choice(
             string.ascii_uppercase + string.ascii_lowercase + string.digits) for _ in range(37))
-        logging.info("Generated new Cookie Secret: %s" % cookie_secret)
+        logging.info("Generated a new cookie secret")
         try:
             with open(cookie_secret_fpath, "w") as fh:
                 fh.write(cookie_secret)
