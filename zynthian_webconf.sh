@@ -23,6 +23,12 @@ else
 		export ZYNTHIAN_LIB_DIR="${ZYNTHIAN_LIB_DIR:-/usr/lib/zynthian}"
 	fi
 	source "$ui_dir/desktop/zynthian_desktop_env.sh"
+	# zynthian's first run (the user's configuration and data directories, when they aren't made
+	# yet: webconf may start before zynthian's launcher, or without it). zynthian-ui's own step,
+	# with a lock: the launcher or a kiosk's first-run service may run it at the same time
+	if [ -x "$ui_dir/desktop/zynthian_firstrun.sh" ]; then
+		"$ui_dir/desktop/zynthian_firstrun.sh" || echo "zynthian's first run failed" >&2
+	fi
 	for f in "$ZYNTHIAN_CONFIG_DIR/zynthian_envars.sh" "$ZYNTHIAN_CONFIG_DIR/zynthian_custom_config.sh"; do
 		[ -f "$f" ] && source "$f"
 	done
