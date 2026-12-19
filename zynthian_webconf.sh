@@ -32,7 +32,11 @@ else
 	for f in "$ZYNTHIAN_CONFIG_DIR/zynthian_envars.sh" "$ZYNTHIAN_CONFIG_DIR/zynthian_custom_config.sh"; do
 		[ -f "$f" ] && source "$f"
 	done
-	if [ -f "$ZYNTHIAN_VENV_DIR/bin/activate" ]; then
+	# A source setup's venv (setup_desktop.sh) only without packages, as zynthian-ui's launcher
+	# does: installed, its Python packages are the system's, and a development venv in the default
+	# place (~/.local/share/zynthian/venv, e.g. uv's, without system site-packages) hid them:
+	# webconf restarted in a loop with "No module named 'tornado'"
+	if [ -z "${ZYNTHIAN_LIB_DIR:-}" ] && [ -f "$ZYNTHIAN_VENV_DIR/bin/activate" ]; then
 		source "$ZYNTHIAN_VENV_DIR/bin/activate"
 	fi
 	# Python packages bundled with the packages (zynthian-ui's, then this one's)
